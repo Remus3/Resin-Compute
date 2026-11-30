@@ -18,6 +18,12 @@
   yet staged; bare filenames in the hand-off). Fixed (staged, full paths); rerun
   5139 passed, 6 skipped, 85 s, gate wall 195 s, log read back `EXIT=0`. Only this
   `.md` file changed after that run; the docs gates were re-run on the final tree.
+- Done marker first refused (`fail: hand-off 31 KB > 30 KB`) after 39ce099 pushed;
+  `fleet_done.py archive` had no closed STATE block left, so the closed and
+  record-only items S88a, S88c, S87a, S87b, S82b, S80a, S83g and the session 86-88
+  reap/board lines moved verbatim to `docs/handoff-archive/RSC-2026-11-29.txt`
+  (hand-off 31379 -> 29404 bytes). The app suite and docs gates re-ran on that
+  tree; figures in the follow-up commit message.
 - Kit check printed `33 []`. Reap read back `reap applied: 0 removed, 0 kept, 0
   listed (base main)`. `tools/send_note.py audit` printed nothing, exit 0; the 2049
   ANSWER's outbound ledger row (ANSWER to MAIN, 2026-11-29T20:49:27-06:00) read

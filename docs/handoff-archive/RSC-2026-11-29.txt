@@ -11,3 +11,37 @@ STATE OBSERVED 2026-11-28 AT 23ddcad (session 89 /done, headless run)
   ORDER rows closed (mark_seen then mark_work_done, read back gone from
   pending). Dependabot PRs #12 #13 #14 read OPEN. This file's commit and
   its CI: read them live.
+
+CLOSED AND RECORD ITEMS (moved verbatim from the hand-off, session 90 /done)
+  S88a. CLOSED session 89: v33 G3-FIX item 1 applied in 23ddcad's
+     rollout, protection read back at /done (docs/ledger/session-89.md,
+     docs/roadmap-archive/2026-11.md). v32 row closed; G4 stays open
+     under S88b (2) and ROADMAP.
+  S88c. RECORD: the v32 rollout worker amended its own UNPUSHED commit
+     once to include all 11 files after fleet_gitlock refused a git add;
+     push read 65d4a8c..5ed6942, nothing pushed rewritten. Amend stays
+     barred; find why gitlock refused the add before the next rollout.
+  S87b. CLOSED session 90: the 1200 feedback memory written and indexed
+     in the second account's memory dir for this tree (read back at
+     /done); 1200, v30 and v31 rows closed with mark_work_done (read back
+     gone from pending). Ledger session-90.
+  S87a. RECORD: 3b2b1c9 was AMENDED once before the push to fix a file
+     count in its message (12 changed kit files, not 13); reflog adb9ff5
+     -> 3b2b1c9, adb9ff5 never pushed. The v30 ANSWER (sha256 f88de791
+     29821ebc865c6020f177e57e82aa232557a1271aece90b6a1f1edcfb, HOP 2,
+     reported 2/2) discloses it. No further act; amend stays barred.
+  S82b. CLOSED session 90: MAIN notes verify against moon_sync_outbox at
+     the MAIN checkout root, located through the roots map;
+     docs/CHANNEL.md not edited (jointly byte-pinned). ROADMAP residue (b) marked DONE.
+  S80a. CLOSED session 90: MAIN 1801 FIX ingested and answered in the
+     2049 ANSWER; SS 1525 FIX already-have
+     (ops/fleet_kit/fleet_test_guard.py:84 IGNORE);
+     SS 1243 INFORMATION not-applicable (board opted out since v32).
+  S83g CLOSED FALSE session 84: the bound near line 757 of
+  tests/test_headless_runner_lock_budget.py was a wall-clock bound and now
+  reads a budgeted value (42db075).
+Reap (session 88): reap applied: 0 removed, 0 kept, 0 listed (base main).
+Board (session 88): render skipped, headless run (.claude/commands/done.md section 8b).
+Reap (session 87): reap applied: 0 removed, 0 kept, 0 listed (base main).
+Board (session 87): render skipped, headless run (.claude/commands/done.md section 8b).
+Reap (session 86): reap applied: 0 removed, 0 kept, 0 listed (base main).

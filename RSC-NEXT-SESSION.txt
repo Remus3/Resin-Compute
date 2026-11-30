@@ -129,10 +129,6 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      (3059 B) and .claude/agents/researcher.md (3050 B) over the 3072-byte
      agent-file test; cut about 19, 15 and 8 bytes in the same commit;
      .claude/agents/builder.md lands at 3071. ROADMAP "MF-4 byte budget".
-  S88a. CLOSED session 89: v33 G3-FIX item 1 applied in 23ddcad's
-     rollout, protection read back at /done (docs/ledger/session-89.md,
-     docs/roadmap-archive/2026-11.md). v32 row closed; G4 stays open
-     under S88b (2) and ROADMAP.
   S88b. HELD BY THE PARK (session 90 adjudicated; rows stay pending until
      unpark, no answer owed while parked).
      PENDING MAIN ORDERS NOT WORKED (NEW session 88), each ONE ANSWER,
@@ -150,25 +146,15 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      check dates 2026-11-22 and 2026-11-28). Also record: 2026-11-16 2109
      INFORMATION, new tree codename AL joined the fleet (consider the
      roster and the sibling-name sweep); no reply due.
-  S88c. RECORD: the v32 rollout worker amended its own UNPUSHED commit
-     once to include all 11 files after fleet_gitlock refused a git add;
-     push read 65d4a8c..5ed6942, nothing pushed rewritten. Amend stays
-     barred; find why gitlock refused the add before the next rollout.
-  S87b. CLOSED session 90: the 1200 feedback memory written and indexed
-     in the second account's memory dir for this tree (read back at
-     /done); 1200, v30 and v31 rows closed with mark_work_done (read back
-     gone from pending). Ledger session-90.
   S87c. RUNNER YIELD WRITES NO PAUSE ROW (NEW session 87, kit v30
      CARRY-8): headless/runner.py _run_governed_pass skips the pass on
      should_yield with only a log line; call the kit's note_pause
      (ops/fleet_kit/fleet_lanes.py:489, doc at line 109) with a
      PAUSE_REASONS reason, red-first, pause log under tmp_path. The v30
      ANSWER says it is filed. ROADMAP "Now".
-  S87a. RECORD: 3b2b1c9 was AMENDED once before the push to fix a file
-     count in its message (12 changed kit files, not 13); reflog adb9ff5
-     -> 3b2b1c9, adb9ff5 never pushed. The v30 ANSWER (sha256 f88de791
-     29821ebc865c6020f177e57e82aa232557a1271aece90b6a1f1edcfb, HOP 2,
-     reported 2/2) discloses it. No further act; amend stays barred.
+  S88a, S88c, S87a, S87b, S82b, S80a, S83g and reap/board lines of
+     sessions 86-88: closed or record-only, moved verbatim session 90 to
+     docs/handoff-archive/RSC-2026-11-29.txt.
   S86a. OPEN (NEW session 86): RSC-InboxResponder READS DISABLED, ACTOR
      UNIDENTIFIED. ops/check_task_liveness.py RSC-InboxResponder read rc 1,
      DORMANT, at 2026-11-01 18:59. Task Scheduler event 142 disabled 7 tasks
@@ -245,9 +231,6 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      ui-auditor over shell/. Residue (f).
   S83h. The kit v26 ANSWER (2026-10-31 2210) had no outbound ledger row;
      /done backfilled it. Find the send path that skipped it. Residue (h).
-  S82b. CLOSED session 90: MAIN notes verify against moon_sync_outbox at
-     the MAIN checkout root, located through the roots map;
-     docs/CHANNEL.md not edited (jointly byte-pinned). ROADMAP residue (b) marked DONE.
   S82c. A stray empty inbox directory exists under the Windows system
      directory (likely a hook or script run with that cwd). Find the
      source; do not delete before a consumer check; never put its
@@ -255,10 +238,6 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
   S82e. A session 82 /done app-suite log (named for RSC session 82) sits
      at the drive root; rm and Remove-Item were refused by the
      protected-path guard. Remove by hand. Residue (e).
-  S80a. CLOSED session 90: MAIN 1801 FIX ingested and answered in the
-     2049 ANSWER; SS 1525 FIX already-have
-     (ops/fleet_kit/fleet_test_guard.py:84 IGNORE);
-     SS 1243 INFORMATION not-applicable (board opted out since v32).
   S81a. PRE-PUSH STILL SERIAL (NEW session 81): .githooks/pre-push runs
      the app suite without xdist; CI stays serial by decision (a0120a4
      commit message). Optional: -n 8 --dist loadfile in pre-push when
@@ -351,9 +330,6 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      docs/handoff-archive/RSC-2026-10-26.txt.
   WATCHERS 0x, 0b, 0t, N10: no MAIN reply through session 90 (S80a
   triage found none); keep watching.
-  S83g CLOSED FALSE session 84: the bound near line 757 of
-  tests/test_headless_runner_lock_budget.py was a wall-clock bound and now
-  reads a budgeted value (42db075).
   DONE 64-84 (0k and S82a/S82d closed session 83): docs/ledger/session-<n>.md. Old DONE blocks: docs/LEDGER.md,
   "Hand-off blocks retired session 77". DO NOT REDO (decision -> what
   reverses it): moved verbatim session 83 to
@@ -504,9 +480,4 @@ Reap (session 90): reap applied: 0 removed, 0 kept, 0 listed (base main).
 Board (session 90): no-op, tree opted out (FLEET-KIT v32).
 Reap (session 89): reap applied: 0 removed, 0 kept, 0 listed (base main).
 Board (session 89): no-op, tree opted out (FLEET-KIT v32) and headless run.
-Reap (session 88): reap applied: 0 removed, 0 kept, 0 listed (base main).
-Board (session 88): render skipped, headless run (.claude/commands/done.md section 8b).
-Reap (session 87): reap applied: 0 removed, 0 kept, 0 listed (base main).
-Board (session 87): render skipped, headless run (.claude/commands/done.md section 8b).
-Reap (session 86): reap applied: 0 removed, 0 kept, 0 listed (base main).
 SESSION: 91
