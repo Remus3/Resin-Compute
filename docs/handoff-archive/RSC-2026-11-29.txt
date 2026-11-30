@@ -1,0 +1,13 @@
+# archived from RSC-NEXT-SESSION.txt at 2026-11-30T02:56:25Z
+STATE OBSERVED 2026-11-28 AT 23ddcad (session 89 /done, headless run)
+  Gates on 23ddcad (= origin/main after fetch): figures in
+  docs/ledger/session-89.md, Python 3.14 (CI is 3.11), all exit 0; app
+  suite re-ran through the gate (no reuse: the hand-off changed). CI on
+  23ddcad: fleet-identity-guard 46134207501, docs-guards 46134207488,
+  codeql 46134207476 success; ci 46134207483 in progress at the read.
+  Kit check 33 []. main protection read: enforce_admins false, required
+  check fleet-identity-guard, strict false. send_note audit printed
+  nothing. Board render: no-op (opted out) and headless. v32 and v33
+  ORDER rows closed (mark_seen then mark_work_done, read back gone from
+  pending). Dependabot PRs #12 #13 #14 read OPEN. This file's commit and
+  its CI: read them live.

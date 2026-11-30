@@ -1,23 +1,26 @@
 RESINCOMPUTE - NEXT SESSION HAND-OFF
-Stamped 2026-11-28 (session 89, headless kit-rollout run, kit v33);
-the session 89 gates are in docs/ledger/session-89.md; this paperwork
-commit landed after the v33 ANSWER. Everything below is a READING taken that day, not a promise
-about now. Re-measure before citing.
+Stamped 2026-11-29 (session 90, unattended, under the MAIN 2026-11-27
+1612 park RULING); the session 90 gates are in docs/ledger/session-90.md.
+Everything below is a READING taken that day, not a promise about now.
+Re-measure before citing.
 
-NEXT ACTION: first work the open MAIN ORDER/FIX/RULING notes (S89a: MAIN
-2026-11-27 1610 FIX mf4 agent pins + v0.1.0 release, 1612 RULING
-parked-fi-a6; S88b: MAIN 2145 drive-root items, 2005 GitHub refresh incl.
-the G4 Dependabot PRs, 0936 surface loader / UIGF fuzz / agent pins; S87b:
-MAIN 1200 feedback memory, then close 1200, v30 and v31 - each is still an
-UNSEEN note, so mark_seen it (that queues it) then mark_work_done the
-queued row, as session 89 did for v32 and v33), then
-re-read S86a (RSC-InboxResponder read Disabled) and
-the inbox for a MAIN note explaining it, before assuming the responder is
-armed. Then work the session 84 adversary rows (S84a, D7 and the other
-MEDIUM rows first; D1 closed 7da57ca),
-re-read S83a against the pre-push log of session 84's push before acting
-on it, then the adversary pass on 85bf25d (S83c), then the inbox triage
-(S80a), then the remaining OPEN WORK items below, highest priority first.
+RSC IS PARKED (MAIN 1612 RULING, sha256-verified session 90; park from
+2026-11-27, next park review 2026-12-18). MAIN starts no drive and no work
+ORDER; kit versions are still adopted; a FIX applies only for security or
+broken CI. Unpark triggers: the operator's word "keep RSC" or "drive RSC",
+or a product commit from RSC's own ATTENDED session. While parked an
+unattended session makes no product commit. ROADMAP "Now", PARKED entry.
+
+NEXT ACTION: read ops/fleet_kit/fleet_inbox.py pending (session 90 read
+only 0936, 2005, 2145, all HELD by the park) and the inbox for new MAIN
+notes (a kit version is adopted even while parked; a FIX only for security
+or broken CI). If unparked: revive S89a (MF-4 agent pins with the byte
+budget, v0.1.0 release), S88b (2145, 2005 incl. G4 Dependabot PRs, 0936),
+S83a, the S83c held test, then S86a (responder DORMANT; re-arm not owed
+while parked), S84a adversary rows, then the remaining OPEN WORK below,
+highest priority first.
+Session 90 (7730f34) applied the park, answered 1610 HELD, saved the 1200
+memory, closed five pending rows, triaged S80a and ran the S83c pass.
 Session 89 adopted kit v33 (23ddcad; G3-FIX applied, S88a closed).
 Session 88 adopted kit v32 (5ed6942; S88c amend disclosed). Kit v31
 (65d4a8c) landed 2026-11-15 with no /done of its own.
@@ -94,18 +97,18 @@ Suite COUNTS are not restated here (CLAUDE.md: do not restate a suite
 count in any doc); each session's measured figures are in its
 docs/ledger/session-<n>.md entry, stamped with the date.
 
-STATE OBSERVED 2026-11-28 AT 23ddcad (session 89 /done, headless run)
-  Gates on 23ddcad (= origin/main after fetch): figures in
-  docs/ledger/session-89.md, Python 3.14 (CI is 3.11), all exit 0; app
-  suite re-ran through the gate (no reuse: the hand-off changed). CI on
-  23ddcad: fleet-identity-guard 46134207501, docs-guards 46134207488,
-  codeql 46134207476 success; ci 46134207483 in progress at the read.
-  Kit check 33 []. main protection read: enforce_admins false, required
-  check fleet-identity-guard, strict false. send_note audit printed
-  nothing. Board render: no-op (opted out) and headless. v32 and v33
-  ORDER rows closed (mark_seen then mark_work_done, read back gone from
-  pending). Dependabot PRs #12 #13 #14 read OPEN. This file's commit and
-  its CI: read them live.
+STATE OBSERVED 2026-11-29 AT 7730f34 (session 90 /done, unattended run)
+  Gates on 7730f34 (= origin/main after fetch) and on the paperwork tree:
+  figures in docs/ledger/session-90.md, Python 3.14 (CI is 3.11), all exit
+  0. CI on 7730f34: docs-guards 46343370679, fleet-identity-guard
+  46343370661 success (docs-only, no ci run). Kit check 33 []. send_note
+  audit printed nothing; the 2049 ANSWER row read present. pending: 0936,
+  2005, 2145 only. HALT absent. Responder DORMANT (last run
+  2026-11-07T00:40:40, trigger 1 expired 2026-11-07T00:45:00). The 1200
+  memory file and its index line read present in the second account's
+  memory dir for this tree. Board: no-op (opted out). This file's commit
+  and its CI: read them live.
+(state block "STATE OBSERVED 2026-11-28 AT 23DDCAD (SESSION 89 /DONE, HEADLESS RUN)" archived to docs/handoff-archive/RSC-2026-11-29.txt)
 (state block "STATE OBSERVED 2026-11-17 AT 5ED6942 (SESSION 88 /DONE, HEADLESS RUN)" archived to docs/handoff-archive/RSC-2026-11-28.txt)
 (state block "STATE OBSERVED 2026-11-12 AT 3B2B1C9 (SESSION 87 /DONE, HEADLESS RUN)" archived to docs/handoff-archive/RSC-2026-11-17.txt)
 (state block "STATE OBSERVED AT BC62EA4, 5858574, 8438CC1 AND 85BF25D (SESSIONS 86-83):" archived to docs/handoff-archive/RSC-2026-11-17.txt)
@@ -116,17 +119,23 @@ PRIOR READINGS (sessions 57-82): docs/ledger/ files. A worktree shows
   regression.
 
 OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
-  S89a. NEW INBOX NOTES NOT WORKED (NEW session 89, ROADMAP "Now"):
-     MAIN 2026-11-27 1610 FIX mf4-agent-pins-and-v0-1-0-release (ONE
-     ANSWER; overlaps 0936 agent pins and 2005 v0.1.0 release), MAIN
-     2026-11-27 1612 RULING parked-fi-a6 (TERMINAL, read and apply, no
-     reply), RC 2026-11-17 2119 INFORMATION global ruff 0.17.3 (ack, no
-     reply). Earlier MAIN ORDERs listed in S88b/S87b also still unworked.
+  S89a. WORKED session 90 (ledger session-90): 1612 applied (PARKED),
+     RC 2119 acked, 1610 answered HELD in the 2026-11-29 2049 ANSWER
+     (HOP 2, reached 1/1; asks MAIN whether MF-4 survives the park), rows
+     closed. HELD residue (T2/T3): MF-4 model+effort pins in every
+     .claude/agents file and the v0.1.0 gh release - no agent-file edit, no
+     release while parked. MF-4 BYTE BUDGET: the pins push
+     .claude/agents/adversary.md (3061 B), .claude/agents/planner.md
+     (3059 B) and .claude/agents/researcher.md (3050 B) over the 3072-byte
+     agent-file test; cut about 19, 15 and 8 bytes in the same commit;
+     .claude/agents/builder.md lands at 3071. ROADMAP "MF-4 byte budget".
   S88a. CLOSED session 89: v33 G3-FIX item 1 applied in 23ddcad's
      rollout, protection read back at /done (docs/ledger/session-89.md,
      docs/roadmap-archive/2026-11.md). v32 row closed; G4 stays open
      under S88b (2) and ROADMAP.
-  S88b. PENDING MAIN ORDERS NOT WORKED (NEW session 88), each ONE ANSWER,
+  S88b. HELD BY THE PARK (session 90 adjudicated; rows stay pending until
+     unpark, no answer owed while parked).
+     PENDING MAIN ORDERS NOT WORKED (NEW session 88), each ONE ANSWER,
      ROADMAP "Now": (1) 2026-11-16 2145 move this tree's drive-root items
      (the 2026-11-01 rewrite backup dir, the session 82 suite log - see
      S82e) under this tree's sidecar Scratch root, Recycle Bin for
@@ -145,14 +154,10 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      once to include all 11 files after fleet_gitlock refused a git add;
      push read 65d4a8c..5ed6942, nothing pushed rewritten. Amend stays
      barred; find why gitlock refused the add before the next rollout.
-  S87b. PENDING ORDERS (NEW session 87): ops/fleet_kit/fleet_inbox.py
-     pending lists
-     MAIN 2026-11-08 1200 ORDER (save feedback memory "model and effort
-     fit the task" byte for byte in this tree's Claude memory dir, index
-     it in that dir's index file, apply to every spawn; TERMINAL, no ANSWER) - NOT
-     worked; and the v30 0345 ORDER, ANSWER delivered but its row not
-     closed. Work 1200, then fleet_inbox.mark_work_done for both rows.
-     ROADMAP "Now".
+  S87b. CLOSED session 90: the 1200 feedback memory written and indexed
+     in the second account's memory dir for this tree (read back at
+     /done); 1200, v30 and v31 rows closed with mark_work_done (read back
+     gone from pending). Ledger session-90.
   S87c. RUNNER YIELD WRITES NO PAUSE ROW (NEW session 87, kit v30
      CARRY-8): headless/runner.py _run_governed_pass skips the pass on
      should_yield with only a log line; call the kit's note_pause
@@ -176,6 +181,8 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      older, superseded by the re-arm). Item 0 (archived) ASSUMES ARMED. Next
      session: re-read the state and the inbox for a MAIN note first; no
      re-enable without one. ops/runtime/HALT read absent. ROADMAP "Now".
+     Session 90 reading: DORMANT, last run 2026-11-07T00:40:40, trigger 1
+     expired 2026-11-07T00:45:00; re-arm NOT owed while parked (1612).
   S86b. For MAIN (NEW session 86): the rollout order's --owner form
      collides with the claims hook, which denied the label and named its own
      id. In the v28 ANSWER; ROADMAP "Now". Next rollout: use the hook's id.
@@ -211,13 +218,20 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      ("pytest not importable"): bare python on PATH has no pytest (read
      back at /done), so every session 83 push was gated by ruff only.
      Fix interpreter resolution in the tree-owned .githooks (not the
-     kit), red-first test. ROADMAP "Session 83 residue" (a).
+     kit), red-first test. ROADMAP "Session 83 residue" (a). HELD session
+     90 (no product commit from an unattended parked session).
   S83b. 10 unexplained errors in one gated app-suite run (surface_render
      port release, lock_budget hung job, others); two reruns clean. Lead:
      a log written under ops/loop/control during a run gives exactly this
      shape via fleet_test_guard (measured at /done). Residue (b).
-  S83c. 85bf25d (core/provenance.py, ingest/enka_client.py) has had NO
-     adversary pass; run the full lens set. Residue (c).
+  S83c. Pass DONE session 90 (five lenses on 85bf25d). Residue, HELD
+     while parked: REFUTED on does-it-reproduce only - core/provenance.py
+     line 549 parent_sha256 fullmatch has no test that reds without it;
+     add a test with "b"*64+"\n" beside
+     test_a_digest_with_a_trailing_newline_is_refused, red-first. Low-harm
+     siblings: int() takes Unicode digits at ingest/enka_mapper.py:86 and
+     ingest/enka_client.py:351; core/config.py:187 uid_endpoint has no
+     check and no callers. ROADMAP "Now" S83c entry.
   S83d. Kit defect sent to MAIN in the 2233 ANSWER: fleet_rewrite stale
      filter-repo marker hang. OPEN: ops/fleet_kit/fleet_rewrite.py bytes unchanged in
      v28. AWAIT a kit fix; never patch ops/fleet_kit/. The other half
@@ -231,8 +245,9 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
      ui-auditor over shell/. Residue (f).
   S83h. The kit v26 ANSWER (2026-10-31 2210) had no outbound ledger row;
      /done backfilled it. Find the send path that skipped it. Residue (h).
-  S82b. docs/CHANNEL.md does not say where MAIN's inbox is (MAIN is not
-     on its roster; located by filesystem scan). Residue (b).
+  S82b. CLOSED session 90: MAIN notes verify against moon_sync_outbox at
+     the MAIN checkout root, located through the roots map;
+     docs/CHANNEL.md not edited (jointly byte-pinned). ROADMAP residue (b) marked DONE.
   S82c. A stray empty inbox directory exists under the Windows system
      directory (likely a hook or script run with that cwd). Find the
      source; do not delete before a consumer check; never put its
@@ -240,18 +255,10 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
   S82e. A session 82 /done app-suite log (named for RSC session 82) sits
      at the drive root; rm and Remove-Item were refused by the
      protected-path guard. Remove by hand. Residue (e).
-  S80a. INBOX TRIAGE NOT DONE (NEW session 80; still open session 82,
-     plus SS 0325 ANSWER to MAIN; MAIN 0300 was worked via 2215 in
-     session 83, and 2215/2233 need no triage): 4 unread items listed by
-     the hook - MAIN 2026-10-25 1801 FIX to RSC/SS (stale repo-map root,
-     SS entry at a pre-migration root; RSC auto-replied at 1815), SS
-     2026-10-24 1525 FIX to MAIN (fleet_test_guard IGNORE misses the two
-     board files), SS 2026-10-24 1243 INFORMATION to MAIN (seeded boards
-     artifact not found, TERMINAL). Triage into the four buckets, answer
-     if due (one batched note), then mark. Inbox NOT marked since
-     session 80. Already ingested, do not redo: MAIN 1926, 1935, 2045
-     (session 81) and 0315 (session 82).
-     ROADMAP "Session 80 residue" (a).
+  S80a. CLOSED session 90: MAIN 1801 FIX ingested and answered in the
+     2049 ANSWER; SS 1525 FIX already-have
+     (ops/fleet_kit/fleet_test_guard.py:84 IGNORE);
+     SS 1243 INFORMATION not-applicable (board opted out since v32).
   S81a. PRE-PUSH STILL SERIAL (NEW session 81): .githooks/pre-push runs
      the app suite without xdist; CI stays serial by decision (a0120a4
      commit message). Optional: -n 8 --dist loadfile in pre-push when
@@ -342,8 +349,8 @@ OPEN WORK, HIGHEST FIRST - full text in ROADMAP.md
   9-12. Known-gap notes, not defects (commit-msg false blocks, orphan-
      temp sweep, prov-defer, /120 counter): moved verbatim session 82 to
      docs/handoff-archive/RSC-2026-10-26.txt.
-  WATCHERS 0x, 0b, 0t, N10: no MAIN reply through session 79; re-check
-  them in the S80a triage.
+  WATCHERS 0x, 0b, 0t, N10: no MAIN reply through session 90 (S80a
+  triage found none); keep watching.
   S83g CLOSED FALSE session 84: the bound near line 757 of
   tests/test_headless_runner_lock_budget.py was a wall-clock bound and now
   reads a budgeted value (42db075).
@@ -356,7 +363,7 @@ TRAPS MEASURED - none are hypothetical
   A ROLLOUT PROMPT'S FIXED --owner LABEL IS DENIED BY THE CLAIMS HOOK
   (session 86): type the id its deny reason names (S86b).
 
-  BARE git push FAILS, main HAS NO UPSTREAM (session 85, rc 128): use git
+  BARE git push FAILS, main HAS NO UPSTREAM (sessions 85 and 90, rc 128): use git
   push origin main through gitlock. A DETACHED suite needs its stdio passed
   explicitly at every level, or the gate's output is lost (0-byte log).
 
@@ -493,6 +500,8 @@ STANDING DIRECTIVES - NOT UP FOR RE-ASKING
   recipient copy hashed; under item 14 one batched note per destination,
   HOP line in the head, never answer an answer. Silence reads as DISSENT.
   CAVEMAN ULTRA in chat, byte-exact everywhere else.
+Reap (session 90): reap applied: 0 removed, 0 kept, 0 listed (base main).
+Board (session 90): no-op, tree opted out (FLEET-KIT v32).
 Reap (session 89): reap applied: 0 removed, 0 kept, 0 listed (base main).
 Board (session 89): no-op, tree opted out (FLEET-KIT v32) and headless run.
 Reap (session 88): reap applied: 0 removed, 0 kept, 0 listed (base main).
@@ -500,4 +509,4 @@ Board (session 88): render skipped, headless run (.claude/commands/done.md secti
 Reap (session 87): reap applied: 0 removed, 0 kept, 0 listed (base main).
 Board (session 87): render skipped, headless run (.claude/commands/done.md section 8b).
 Reap (session 86): reap applied: 0 removed, 0 kept, 0 listed (base main).
-SESSION: 90
+SESSION: 91
