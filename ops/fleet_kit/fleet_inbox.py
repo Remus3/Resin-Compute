@@ -88,7 +88,7 @@ import sys
 import time
 from pathlib import Path
 
-INBOX_VERSION = 5  # v33 SS-FIX-1959: forbids_reply(), trailing HOP read
+INBOX_VERSION = 6  # v34 KIT-DEFECT-ESCALATE: a defect report is WORK (AL 2026-11-29)
 OUTBOUND_CAP = 12  # v20.1: was 6 (operator order 2026-10-18)
 MAX_HOPS = 2
 EXEMPT = ("ORDER", "FIX", "RULING")
@@ -98,6 +98,11 @@ ANSWER_CLASSES = ("ANSWER", "ACK", "RECEIVED", "POLL-ANSWER", "INFORMATION",
                   "CORRECTION-ACCEPTED", "RESPONDER", "REPLY", "AUTO-REPLY")
 TRIAGE_SPAWN = {"model": "sonnet", "effort": "low", "timeout": 300}
 SKIP, ACK, WORK, TRIAGE = "skip", "ack", "work", "triage"
+# v34 KIT-DEFECT-ESCALATE: the reply classes a defect marker never lifts to WORK
+# (an ANSWER that mentions defects is still an answer).
+REPLY_CLASSES = ("ANSWER", "ACK", "RECEIVED", "POLL-ANSWER", "CORRECTION-ACCEPTED",
+                 "RESPONDER", "REPLY", "AUTO-REPLY")
+_FIX_HEADING = re.compile(r"^\s*#{1,6}\s.*\((?:KIT-)?(?:FIX|DEFECT)\)\s*$", re.I)
 VERDICTS = ("NOREPLY", "ACK", "ANSWER")
 KINDS = ("build", "inbox", "triage", "order", "report", "probe", "unattributed")  # v30
 SEEN_REL = Path("ops/loop/control/inbox_seen.jsonl")
@@ -131,7 +136,8 @@ _TITLE = re.compile(r"^#+\s*(?i:from)\s+([A-Z]+)\b(?:\s*\([^)]*\))?"
 _RESPONDER_TAG = re.compile(r"^\[([A-Z]+)-RESPONDER\]", re.M)
 _HOP = re.compile(r"^\s*HOP:\s*(\d+)\s*$", re.M)
 # v33 SS-FIX-1959: `HOP: <n>` may also END a header line ("ORDER (...). HOP: 0").
-_HOP_TRAIL = re.compile(r"(?:^|[\s.;,(])HOP:\s*(\d+)\s*[.)]?\s*$")
+# v35 GT-CLASSIFY-DEFECT: or sit ANYWHERE on it ("RULING ... HOP: 2. TERMINAL").
+_HOP_TRAIL = re.compile(r"(?:^|[\s.;,(])HOP:\s*(\d+)\b")
 _NO_REPLY_PROSE = re.compile(
     r"\bno\s+(?:reply|answer|response)\s+(?:is\s+)?(?:needed|required|owed|expected)\b"
     r"|\bdo\s+not\s+(?:reply|send\s+(?:an?\s+)?(?:reply|answer))\b", re.I)
@@ -236,8 +242,10 @@ def _own_lines(head):
 
 def hop(head):
     """The `HOP: <n>` header line; absent = 1 (an original note). v33
-    (SS-FIX-1959): a line that ENDS in `HOP: <n>` counts too; quoted and
-    fenced lines never do. The first match wins."""
+    (SS-FIX-1959): a line that ENDS in `HOP: <n>` counts too; v35
+    (GT-CLASSIFY-DEFECT): so does `HOP: <n>` anywhere on a line, after a
+    space, start or punctuation (not a backtick); quoted and fenced lines
+    never do. The first match wins."""
     for line in _own_lines(head):
         t = _HOP.match(line) or _HOP_TRAIL.search(line)
         if t:
@@ -271,6 +279,19 @@ def forbids_reply(name, head=""):
     return any(_NO_REPLY_PROSE.search(line) for line in _own_lines(head))
 
 
+def defect_report(name, cls, head=""):
+    """v34 KIT-DEFECT-ESCALATE (AL REPORT 2026-11-29-1752: six FIX items filed
+    as a REPORT were only acked): True when a non-reply note names a defect -
+    a DEFECT / DEFECTS word in its name, or a heading of its own (outside
+    quotes and fences) ending in `(FIX)`, `(KIT-FIX)` or `(DEFECT)`."""
+    if cls in REPLY_CLASSES:
+        return False
+    toks = _tokens(_base(name))
+    if "DEFECT" in toks or "DEFECTS" in toks:
+        return True
+    return any(_FIX_HEADING.match(line) for line in _own_lines(head))
+
+
 def classify(name, own_code, head=""):
     """Zero-cost first pass. ORDER/FIX/RULING -> WORK (never damped); own note or
     TERMINAL/no-reply -> SKIP; an ACK-family or ANSWER class -> ACK (mechanical,
@@ -285,6 +306,9 @@ def classify(name, own_code, head=""):
         return Decision(SKIP, cls, snd, f"addressed to {to}", h)
     if cls in EXEMPT:
         return Decision(WORK, cls, snd, f"class {cls} escalates", h)
+    if defect_report(name, cls, head):
+        # v34: before the TERMINAL test - "no reply needed" still owes the fix
+        return Decision(WORK, cls, snd, "defect report escalates", h)
     if _terminal(name, head):
         return Decision(SKIP, cls, snd, "terminal", h)
     if cls in ACK_CLASSES:
@@ -744,6 +768,55 @@ def repo_split(root, days=7, now=None):
     doc = cost_split(_lines(path), since=now - days * 86400, until=now + 1)
     doc["present"] = True
     return doc
+
+
+# ---------------------------------------------------------------- v35 rollout claim
+
+ENV_ROLLOUT_CLAIMS = "FLEET_ROLLOUT_CLAIMS_DIR"
+
+
+def rollout_claims_dir(env=None):
+    """v35 (KITROLL-RESPONDER-RACE, MAIN ruling 2026-12-03-rollout-mem-admit A2):
+    the machine directory of nightly kit-rollout claims, OUTSIDE every tree:
+    env FLEET_ROLLOUT_CLAIMS_DIR, else %LOCALAPPDATA%\\fleet\\rollout\\claims,
+    else ~/.fleet/rollout/claims. One file per tree code, <CODE>.json =
+    {"note", "version", "until"}, written by MAIN's kit_rollout only."""
+    env = os.environ if env is None else env
+    raw = str(env.get(ENV_ROLLOUT_CLAIMS, "") or "").strip()
+    if raw:
+        return Path(raw)
+    lad = str(env.get("LOCALAPPDATA", "") or "").strip()
+    base = Path(lad) if lad else Path.home() / ".fleet"
+    return base / "fleet" / "rollout" / "claims" if lad else base / "rollout" / "claims"
+
+
+def _note_stem(name):
+    s = Path(str(name or "").strip()).name
+    return s[:-3] if s.lower().endswith(".md") else s
+
+
+def rollout_claim_live(code, note_name, now=None, base=None):
+    """v35: True when the nightly rollout holds a live claim on `note_name` for
+    tree `code`: <dir>/<CODE>.json names that note (its stem appears in the
+    label, case ignored) and its "until" is still ahead. Any unreadable or
+    malformed claim is NOT live (no claim = the pre-v35 behaviour)."""
+    if not code or not note_name:
+        return False
+    d = Path(base) if base is not None else rollout_claims_dir()
+    try:
+        doc = json.loads((d / (str(code).upper() + ".json")).read_text(
+            encoding="ascii", errors="replace"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(doc, dict):
+        return False
+    until = doc.get("until")
+    if not isinstance(until, (int, float)) or isinstance(until, bool):
+        return False
+    if (time.time() if now is None else now) >= until:
+        return False
+    stem = _note_stem(doc.get("note")).casefold()
+    return len(stem) >= 8 and stem in str(note_name).casefold()
 
 
 def main(argv=None):
