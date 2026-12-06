@@ -1,0 +1,23 @@
+# archived from RSC-NEXT-SESSION.txt at 2026-12-06T10:12:43Z
+STATE OBSERVED 2026-11-29 AT 7730f34 (session 90 /done, unattended run)
+  Gates on 7730f34 (= origin/main after fetch) and on the paperwork tree:
+  figures in docs/ledger/session-90.md, Python 3.14 (CI is 3.11), all exit
+  0. CI on 7730f34: docs-guards 46343370679, fleet-identity-guard
+  46343370661 success (docs-only, no ci run). Kit check 33 []. send_note
+  audit printed nothing; the 2049 ANSWER row read present. pending: 0936,
+  2005, 2145 only. HALT absent. Responder DORMANT (last run
+  2026-11-07T00:40:40, trigger 1 expired 2026-11-07T00:45:00). The 1200
+  memory file and its index line read present in the second account's
+  memory dir for this tree. Board: no-op (opted out). This file's commit
+  and its CI: read them live.
+
+Closed or record-only hand-off lines moved verbatim at session 91 /done (size cap):
+  S84c. MAIN's FI-RSC-1 reply sent: the ANSWER is the run's act AFTER this
+     file's commit. Verify with python tools/send_note.py audit and the
+     outbound ledger row; TERMINAL, no reply awaited.
+  S85a, and reap lines of sessions 84/83: done records, moved verbatim
+     session 87 to docs/handoff-archive/RSC-2026-11-01.txt.
+Reap (session 90): reap applied: 0 removed, 0 kept, 0 listed (base main).
+Board (session 90): no-op, tree opted out (FLEET-KIT v32).
+Reap (session 89): reap applied: 0 removed, 0 kept, 0 listed (base main).
+Board (session 89): no-op, tree opted out (FLEET-KIT v32) and headless run.
