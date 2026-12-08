@@ -165,8 +165,8 @@ PINNED_FILES = (
 #: a file and the manifest edited TOGETHER (its own docstring says MAIN's drift
 #: sweep catches that). Pinning the manifest's digest here, as MAIN's v15 ORDER
 #: section 1 states it (8b20a75b...3f463c), closes that gap here.
-PINNED_KIT_VERSION = 36
-MANIFEST_SHA256 = "9cedc8c635d5ffa8b497b5d820eebff31a495145b9ca5e5275c88506d14ed0aa"
+PINNED_KIT_VERSION = 37
+MANIFEST_SHA256 = "4aaaef00d72743f0a5c37746396597f055a3ea84f66088c76f1138e42cc152d2"
 
 
 def test_the_vendored_kit_is_the_pinned_version_and_pins_its_licence_files():
@@ -177,7 +177,7 @@ def test_the_vendored_kit_is_the_pinned_version_and_pins_its_licence_files():
     assert manifest["version"] == PINNED_KIT_VERSION
     assert tuple(sorted(manifest["files"])) == PINNED_FILES
     assert hashlib.sha256(raw).hexdigest() == MANIFEST_SHA256, (
-        "ops/fleet_kit/MANIFEST.json is not MAIN's v36 manifest byte-for-byte"
+        "ops/fleet_kit/MANIFEST.json is not MAIN's v37 manifest byte-for-byte"
     )
 
 
@@ -211,9 +211,9 @@ def test_a_manifest_version_mismatch_is_reported(tmp_path):
     root = _scratch_copy(tmp_path)
     path = root / "ops" / "fleet_kit" / "MANIFEST.json"
     data = path.read_bytes()
-    assert b'"version": 36' in data, "mutation target absent - this mutant would be a no-op"
-    path.write_bytes(data.replace(b'"version": 36', b'"version": 19', 1))
-    assert "manifest v19 != kit v36" in KIT.conformance(root)
+    assert b'"version": 37' in data, "mutation target absent - this mutant would be a no-op"
+    path.write_bytes(data.replace(b'"version": 37', b'"version": 19', 1))
+    assert "manifest v19 != kit v37" in KIT.conformance(root)
 
 
 #: U+2610 as UTF-8, built from the code point so this file stays 7-bit.

@@ -151,12 +151,15 @@ UNRESOLVED_CENSUS: dict[str, tuple[int, str]] = {
         "read at its site.",
     ),
     "ops/fleet_kit/fleet_gitlock.py": (
-        3,
+        5,
         "FLEET-KIT v13, vendored and never edited; triaged 2026-10-08 by "
         "reading each site. _git_out: env FLEET_GIT or the literal git. The "
         "v13 identity probe (`git var`): the same FLEET_GIT-or-git head. run: "
         "the caller's argv after `--`, which the module parses as a git "
-        "command (commit or push). Never a Python.",
+        "command (commit or push). v37 (triaged 2026-12-08) adds two: the "
+        "index-snapshot `ls-files -s -z` read and the `update-index "
+        "--index-info` carry-back, both the same FLEET_GIT-or-git binding. "
+        "Never a Python.",
     ),
     "ops/fleet_kit/fleet_suite_gate.py": (
         2,
